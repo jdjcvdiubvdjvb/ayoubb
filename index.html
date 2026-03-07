@@ -225,16 +225,17 @@ body::after {
 
 /* Hero counters */
 .hero-counters {
-  display: flex; gap: 3.6rem; margin-top: 5.5rem; padding-top: 4.4rem;
+  display: flex; gap: 2.4rem; margin-top: 5.5rem; padding-top: 4.4rem;
   border-top: 1px solid var(--border);
   animation: fadeUp .7s var(--ease) .4s both;
+  flex-wrap: wrap;
 }
-.hero-counter {}
+.hero-counter { min-width: 80px; }
 .hero-counter-num {
-  font-family: var(--ff-disp); font-size: 3.6rem; color: var(--red2); line-height: 1;
+  font-family: var(--ff-disp); font-size: 3.2rem; color: var(--red2); line-height: 1;
   letter-spacing: .04em;
 }
-.hero-counter-lbl { font-size: 1.1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; margin-top: .5rem; }
+.hero-counter-lbl { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .5rem; }
 
 /* Hero image */
 .hero-visual {
@@ -941,7 +942,7 @@ footer {
       <li><a href="#services">Services</a></li>
       <li><a href="about.html">À propos</a></li>
       <li><a href="#testimonials">Avis</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
   <div class="header-actions">
