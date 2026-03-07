@@ -34,6 +34,10 @@ app.use('/api', (req, res) => {
 });
 
 // ── Frontend ───────────────────────────────────────────
+app.get('/contact', (req, res) => res.sendFile(path.join(__dirname, 'contact.html')));
+app.get('/stock',   (req, res) => res.sendFile(path.join(__dirname, 'stock.html')));
+app.get('/about',   (req, res) => res.sendFile(path.join(__dirname, 'about.html')));
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });

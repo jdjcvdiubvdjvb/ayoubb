@@ -11,10 +11,10 @@ const GMAIL_USER = 'blayoub02@gmail.com';
 const GMAIL_PASS = 'th g w o g a i a c y b ju k a';
 
 // ── Config WhatsApp (CallMeBot) ───────────────────────
-// 1. Envoie "I allow callmebot to send me messages" au +34 644 82 00 28 sur WhatsApp
-// 2. Tu recevras ton apikey — remplace CALLMEBOT_APIKEY par cette clé
-const WA_PHONE   = '212619031845'; // رقمك بالصيغة الدولية بدون +
-const CALLMEBOT_APIKEY = 'METS_TON_APIKEY_ICI'; // ← غيّر هذا
+// ⚡ خطوة واحدة: ابعت "I allow callmebot to send me messages" على WhatsApp لـ +34 644 82 00 28
+// سيرد عليك بـ apikey — ضعها أسفل هنا
+const WA_PHONE       = '212619031845'; // رقمك المغربي بدون +
+const CALLMEBOT_APIKEY = 'METS_TON_APIKEY_ICI'; // ← ضع apikey هنا
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
