@@ -56,7 +56,7 @@ body.light-mode .car-card { box-shadow: 0 4px 20px rgba(0,0,0,.08); }
 body.light-mode .modal-wrap { background: #fff; }
 
 html { font-size: 62.5%; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); overflow-x: hidden; }
-body { background: var(--black); color: var(--white); font-family: var(--ff-body); font-size: 1.5rem; line-height: 1.65; transition: background .3s, color .3s; }
+body { background: var(--black); color: var(--white); font-family: var(--ff-body); font-size: 1.5rem; line-height: 1.65; transition: background .3s, color .3s; overflow-x: hidden; }
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 img { display: block; }
@@ -225,17 +225,18 @@ body::after {
 
 /* Hero counters */
 .hero-counters {
-  display: flex; gap: 2.4rem; margin-top: 5.5rem; padding-top: 4.4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem; margin-top: 5.5rem; padding-top: 4.4rem;
   border-top: 1px solid var(--border);
   animation: fadeUp .7s var(--ease) .4s both;
-  flex-wrap: wrap;
 }
-.hero-counter { min-width: 80px; }
+.hero-counter { min-width: 0; overflow: hidden; }
 .hero-counter-num {
-  font-family: var(--ff-disp); font-size: 3.2rem; color: var(--red2); line-height: 1;
-  letter-spacing: .04em;
+  font-family: var(--ff-disp); font-size: 2.8rem; color: var(--red2); line-height: 1;
+  letter-spacing: .04em; white-space: nowrap;
 }
-.hero-counter-lbl { font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: .5rem; }
+.hero-counter-lbl { font-size: .95rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-top: .5rem; line-height: 1.3; }
 
 /* Hero image */
 .hero-visual {
@@ -763,7 +764,7 @@ footer {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-right { display: none; }
-  .hero-counters { justify-content: center; flex-wrap: wrap; gap: 2rem; }
+  .hero-counters { justify-content: center; }
   .hero-btns { justify-content: center; flex-wrap: wrap; }
   .section-header-flex { flex-direction: column; align-items: flex-start; }
   .contact-grid { grid-template-columns: 1fr; }
@@ -779,34 +780,34 @@ footer {
   .form-grid .full { grid-column: 1; }
   .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
   .modal-specs-grid { grid-template-columns: repeat(2,1fr); }
-  .modal-wrap { margin: .5rem; max-height: 96vh; border-radius: 6px; }
-  .modal-body { padding: 2rem 1.8rem; }
-  .modal-footer { flex-wrap: wrap; gap: 1rem; }
+  .modal-wrap { margin: .5rem; max-height: 96vh; }
+  .modal-body { padding: 2rem 1.6rem; }
   .modal-actions { flex-wrap: wrap; gap: .8rem; }
   .modal-actions button { flex: 1; min-width: 110px; justify-content: center; }
   .cars-grid { grid-template-columns: 1fr 1fr; }
-  .section-title { font-size: 3rem; }
-  .hero-counters { gap: 1.6rem; padding-top: 3rem; margin-top: 3.5rem; }
-  .hero-counter-num { font-size: 2.8rem; }
+  .hero-counters { grid-template-columns: repeat(4,1fr); gap: 1.2rem; }
+  .hero-counter-num { font-size: 2.2rem; }
+  .hero-counter-lbl { font-size: .85rem; }
   .contact-map-wrap iframe { height: 220px; }
   .contact-form-card { padding: 2.4rem; }
-  .adv-grid { grid-template-columns: 1fr 1fr; }
+  .section-title { font-size: 3rem; }
   .toast-container { right: 1rem; left: 1rem; bottom: 1rem; }
   .toast-item { max-width: 100%; }
 }
 @media (max-width: 480px) {
   html { font-size: 54%; }
-  .hero-headline { font-size: 3.8rem; }
-  .trust-bar { flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+  .hero-headline { font-size: 3.6rem; }
+  .trust-bar { flex-direction: column; gap: 1.4rem; }
   .trust-item { min-width: 100%; }
-  .hero-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 2rem; }
+  .hero-counters { grid-template-columns: 1fr 1fr; gap: 1.4rem; padding-top: 2.8rem; margin-top: 3rem; }
+  .hero-counter-num { font-size: 2.6rem; }
+  .hero-counter-lbl { font-size: .9rem; }
   .contact-form-card { padding: 2rem 1.6rem; }
   .cars-grid { grid-template-columns: 1fr; }
   .adv-grid { grid-template-columns: 1fr; }
-  .filter-chips { gap: .5rem; }
   .filter-chip { padding: 7px 14px; font-size: 1.1rem; }
-  .modal-specs-grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .section-title { font-size: 2.6rem; }
+  .modal-specs-grid { grid-template-columns: 1fr 1fr; gap: .8rem; }
 }
 /* ── THEME TOGGLE ───────────────────────────────────── */
 .theme-toggle {
@@ -944,15 +945,8 @@ footer {
 .admin-empty i { font-size: 4rem; display: block; margin-bottom: 1.2rem; opacity: .3; }
 
 @media (max-width: 768px) {
-  .admin-stats-row { grid-template-columns: repeat(2,1fr); gap: 1rem; }
-  .admin-panel { margin: 0; border-radius: 0; max-height: 100dvh; overflow-y: auto; }
-  .admin-header { padding: 1.6rem; position: sticky; top: 0; background: var(--card); z-index: 2; }
-  .admin-stats-row { padding: 1.6rem; }
-  .admin-actions { padding: 1.2rem 1.6rem; flex-wrap: wrap; }
-  .admin-messages { padding: 1.6rem; }
-  .admin-msg-list { max-height: 50vh; }
-  .admin-msg-top { flex-wrap: wrap; gap: .4rem; }
-  .admin-msg-date { width: 100%; font-size: 1rem; }
+  .admin-stats-row { grid-template-columns: repeat(2,1fr); }
+  .admin-panel { margin: 0; border-radius: 0; }
 }
   </style>
 </head>
@@ -1180,7 +1174,7 @@ footer {
           <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
           <div class="contact-detail-text">
             <div class="contact-detail-label">Adresse</div>
-            <div class="contact-detail-value">Aïn Aouda, Rabat, Maroc</div>
+            <div class="contact-detail-value">15 Avenue des Champs-Élysées, Paris 75008</div>
           </div>
         </div>
         <div class="contact-detail-item">
@@ -1206,7 +1200,7 @@ footer {
         </div>
       </div>
       <div class="contact-map-wrap">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26562.9!2d-6.7588!3d33.9365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda712d5f44b0a41%3A0x2b8cc32a5de2e9a0!2sA%C3%AFn%20Aouda%2C%20Maroc!5e0!3m2!1sfr!2sma!4v1709999999999!5m2!1sfr!2sma" allowfullscreen loading="lazy" title="YounsCars — Aïn Aouda, Rabat, Maroc"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10499.966567606692!2d2.285747998068967!3d48.85836977022069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1644955637071!5m2!1sfr!2sfr" allowfullscreen loading="lazy" title="YounsCars Location"></iframe>
       </div>
     </div>
 
